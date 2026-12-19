@@ -1,24 +1,6 @@
-# Devika S. — 3D Interactive Portfolio
+# Devika S. — Interactive Portfolio
 
 A responsive React portfolio with a Three.js hero visual, animated sections, project filtering, theme switching, and a contact form.
-
-## Requirements
-- Node.js 18.18+ (Node 20 LTS recommended)
-- npm
-
-## Run locally
-```bash
-npm install
-npm run dev
-```
-Open the local URL printed by Vite (usually http://localhost:5173).
-
-## Production build
-```bash
-npm run build
-npm run preview
-```
-The production website is generated in `dist/`.
 
 ## Personalize before publishing
 Open `src/App.jsx` and update the `PROFILE` object:
@@ -29,17 +11,7 @@ Open `src/App.jsx` and update the `PROFILE` object:
 
 Add your resume PDF to `public/Devika_S_Resume.pdf`.
 
-The project details for BookScript and Beatmint are intentionally conservative because detailed descriptions were not supplied. Update their descriptions and technology tags after verifying their repository contents. Taste-Bites and TasteBites may be duplicate repositories; this portfolio currently lists TasteBites once.
-
-## Contact form
-The contact form works in two modes:
-1. Without EmailJS settings, it opens the visitor's default email application with the message prefilled. Replace `PROFILE.email` first.
-2. For direct form delivery, create an EmailJS account and configure a service and email template. Copy `.env.example` to `.env`, then fill in:
-   - `VITE_EMAILJS_SERVICE_ID`
-   - `VITE_EMAILJS_TEMPLATE_ID`
-   - `VITE_EMAILJS_PUBLIC_KEY`
-
-The EmailJS template should accept `from_name`, `reply_to`, and `message`. Restart the dev server after editing `.env`. Do not put private service credentials in client-side code; use only the EmailJS public key intended for browser use.
+The project details for BookScript and Beatmint are intentionally conservative because detailed descriptions were not supplied. Update their descriptions and technology tags after verifying their repository contents.
 
 ## Deploy to Netlify
 ### Option A — GitHub deployment
@@ -61,6 +33,3 @@ The EmailJS template should accept `from_name`, `reply_to`, and `message`. Resta
 - Theme toggle switches between dark and light themes.
 - Reduced-motion preferences are respected for CSS and motion effects.
 - The 3D scene uses a constrained pixel ratio and does not allow camera zoom or pan.
-
-## Content accuracy
-The project metrics shown for TrustTrace reflect the supplied project information. Do not add further performance claims unless verified. The research section is a research-interest overview, not a publication list; add publication titles, venue, year and DOI only after confirming the details.
