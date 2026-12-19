@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import "./styles.css";
 import profilePhoto from "./profile.png";
+import certificateImage from "./Conference Certificate.jpg";
 
 /* ───────────────────────── DATA ───────────────────────── */
 
@@ -121,7 +122,7 @@ const stats = [
     label: "ICECAA Springer conference paper accepted"
   },
   {
-    to: 7,
+    to: 8,
     dec: 0,
     suffix: "",
     label: "Projects on GitHub"
@@ -466,7 +467,7 @@ function ContactForm() {
       <label>Your name<input type="text" name="name" value={form.name} onChange={update} placeholder="Name" autoComplete="name" required /></label>
       <label>Email address<input type="email" name="email" value={form.email} onChange={update} placeholder="you@example.com" autoComplete="email" required /></label>
     </div>
-    <label>Message<textarea name="message" value={form.message} onChange={update} placeholder="Tell me about your opportunity or project..." rows={5} required /></label>
+    <label>Message<textarea name="message" value={form.message} onChange={update} placeholder="Tell me about ..." rows={5} required /></label>
     <Magnetic strength={0.2}>
       <button className="button button-primary" type="submit" disabled={sending}><Send size={16} /> {sending ? "Sending..." : "Send message"}</button>
     </Magnetic>
@@ -631,7 +632,7 @@ export default function App() {
 
       {/* PROJECTS */}
       <section className="section-shell projects-section" id="projects">
-        <SectionHeading eyebrow="04 / SELECTED WORK" title={<>Projects with <em>purpose.</em></>} text="A selection of research and development projects. Tilt the cards, click a tech tag to filter, or open a repository to explore the implementation." />
+        <SectionHeading eyebrow="04 / SELECTED WORK" title={<>Projects with <em>purpose.</em></>} text="A selection of research and development projects." />
         <div className="filter-row">
           {categories.map(c => (
             <button key={c} className={filter === c ? "filter active" : "filter"} onClick={() => setFilter(c)}>
@@ -662,18 +663,29 @@ export default function App() {
             <h2>Exploring AI <em>beyond</em> the prediction.</h2>
             <p>My research interests include explainable artificial intelligence, trustworthy machine learning, medical image analysis and deep learning-based decision support.</p>
             <div className="research-pills"><span>Explainable AI</span><span>Medical Image Analysis</span><span>Trustworthy ML</span><span>Deep Learning</span></div>
-            <p className="research-note"><Award size={16} /> Research projects and conference details can be expanded here as publication information is finalized.</p>
-          </div>
+            <div className="research-note">
+  <Award size={16} />
+  <strong>Conference Details</strong>
+  <br />
+  <strong>Springer ICECAA 2026</strong> — TrustTrace: Explainable Fake News Detection with Blockchain-Based Evidence Recording.
+  <br />
+  Paper ID: ICECAA-54 | Accepted with revisions
+  <br /><br />
+  Gnanamani College of Technology, Namakkal
+  <br />
+  4–5 December 2026
+
+</div>
+</div>
         </motion.div>
       </section>
 
       {/* CONTACT */}
       <section className="section-shell contact-section" id="contact">
-        <SectionHeading eyebrow="06 / CONTACT" title={<>Have something <em>in mind?</em></>} text="For opportunities, collaboration, research discussions or project enquiries, feel free to get in touch." />
+        <SectionHeading eyebrow="06 / CONTACT" title={<>Have something <em>in mind?</em></>} text="For opportunities, research discussions or project enquiries, feel free to get in touch." />
         <div className="contact-grid">
           <motion.div className="contact-info" {...reveal}>
             <h3>Let's make a connection.</h3>
-            <p>I'm open to conversations about technology, research and development opportunities.</p>
             <a className="contact-line" href={`mailto:${PROFILE.email}`}><span><Mail size={18} /></span>{PROFILE.email}<ArrowUpRight size={16} /></a>
             <button className="contact-line copy-line" onClick={copyEmail}><span>{copied ? <Check size={18} /> : <Copy size={18} />}</span>{copied ? "Email copied to clipboard" : "Copy email address"}</button>
             <a className="contact-line" href={PROFILE.github} target="_blank" rel="noreferrer"><span><Github size={18} /></span>GitHub<ArrowUpRight size={16} /></a>
